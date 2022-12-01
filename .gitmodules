@@ -1,0 +1,4 @@
+[submodule "gem5"]
+	path = gem5
+    branch = gem5v22-lirmm-dev
+	url = ../gem5-lirmm.git
