@@ -1,0 +1,11 @@
+{
+    "files.associations": {
+        "thread_info.h": "c",
+        "task_work.h": "c",
+        "sched.h": "c",
+        "list.h": "c",
+        "types.h": "c",
+        "kernel.h": "c",
+        "sysinfo.h": "c"
+    }
+}
