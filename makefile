@@ -1,4 +1,3 @@
-
 GDB_FTP_URL=ftp.lip6.fr/pub/gnu/gdb/
 GDB_CONFIGURE_CMD=--prefix=$(PWD)/deps/local --host=x86_64-pc-linux-gnu --target=x86_64-pc-linux-gnu \
              --with-expat \
@@ -85,8 +84,10 @@ clean-gdb-%:deps/src/gdb-%
 
 
 #DEPENDENCIES
+#BUILDING DEPENCIES
 GCC_LOCAL_DEPS=deps/local/bin/x86_64-pc-linux-gnu-gcc-10.4.0 
-
+PIP36_PACKAGE=ipython telnetlib3
+PIP39_PACKAGE=ipython
 deps/local/bin/gdb:deps $(GCC_LOCAL_DEPS)
 	make install-gdb-11.2
 	make clean-gdb-11.2
@@ -95,14 +96,18 @@ deps/local/bin/x86_64-pc-linux-gnu-gcc-%:deps
 	make clean-gcc-$*
 deps/local/bin/python3.6:deps $(GCC_LOCAL_DEPS)
 	make install-python-3.6.15
+	pip3.6 install $(PIP36_PACKAGE)
 	make clean-python-3.6.15
 deps/local/bin/python3.9:deps $(GCC_LOCAL_DEPS)
 	make install-python-3.9.16
 	ln deps/local/bin/python3.9 deps/local/bin/python
+	pip3.9 install $(PIP39_PACKAGE)
 	make clean-python-3.9.16
 deps/local/bin/scons:deps/local/bin/python3.9
 	deps/local/bin/pip3.9 install scons
 DEPENDENCIES=$(GCC_LOCAL_DEPS) deps/local/bin/python3.9 deps/local/bin/python3.6 deps/local/bin/gdb deps/local/bin/scons
+
+build-deps:$(DEPENDENCIES)
 #BUILD gem5
 build-gem5: $(DEPENDENCIES)
 	scons -C gem5 gem5/build/ARM/gem5.opt -j$(JOBS)
