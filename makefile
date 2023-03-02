@@ -105,4 +105,4 @@ deps/local/bin/scons:deps/local/bin/python3.9
 DEPENDENCIES=$(GCC_LOCAL_DEPS) deps/local/bin/python3.9 deps/local/bin/python3.6 deps/local/bin/gdb deps/local/bin/scons
 #BUILD gem5
 build-gem5: $(DEPENDENCIES)
-	scons -C gem5 gem5/build/ARM/gem5.opt
+	scons -C gem5 gem5/build/ARM/gem5.opt -j$(JOBS)
