@@ -14,17 +14,21 @@ GDB_CONFIGURE_CMD=--prefix=$(PWD)/deps/local --host=x86_64-pc-linux-gnu --target
              --disable-source-highligh  \
              --with-python=/usr
 
-GCC_FTP_URL=ftp.lip6.fr/pub/gcc/releases/
-GCC_CONFIGURE_CMD=--enable-languages=c,c++,fortran,lto,objc --prefix=$(PWD)/deps/local \
-    --with-system-lzma --with-system-zlib\
-    --enable-languages=c,c++,fortran,lto,objc \
-    --enable-bootstrap\
-	--disable-multilib\
+GCC_FTP_URL=ftp.fu-berlin.de/unix/languages/gcc/releases/
+GCC_CONFIGURE_CMD= --prefix=$(PWD)/deps/local \
+	--with-system-lzma --with-system-zlib \
+	--enable-languages=c,c++,lto \
+    --enable-bootstrap --disable-werror \
     --target=x86_64-pc-linux-gnu --host=x86_64-pc-linux-gnu --build=x86_64-pc-linux-gnu \
     --program-prefix= --enable-shared --enable-linker-build-id --without-included-gettext \
     --enable-clocale=gnu --enable-libstdcxx-debug --enable-libstdcxx-time=yes --enable-threads=posix \
-    --enable-plugin --enable-default-pie --with-system-zlib --with-target-system-zlib=auto --enable-objc-gc=auto\
-    --with-default-libstdcxx-abi=new --enable-gnu-unique-object --disable-vtable-verify
+    --enable-plugin --enable-default-pie --with-system-zlib --with-target-system-zlib=auto --enable-objc-gc=auto --enable-multiarch \
+    --with-default-libstdcxx-abi=new --enable-gnu-unique-object --disable-vtable-verify \
+	--with-target-system-zlib=auto --enable-objc-gc=auto \
+	--enable-multiarch  \
+	--with-arch-32=i686 --with-abi=m64 --with-multilib-list=m32,m64,mx32 \
+	--enable-multilib --with-tune=generic \
+
 
 PYTHON_WGET_URL=https://www.python.org/ftp/python/
 PYTHON_CONFIGURE_CMD=--prefix=$(PWD)/deps/local --enable-optimizations  --enable-shared 
@@ -90,12 +94,12 @@ clean-gdb-%:deps/src/gdb-%
 #BUILDING DEPENCIES
 #only build GCC if it's version is too low for building gem5
 ifeq ($(shell expr $(GCC_LOCAL_VERSION) \>= 8), 0)
-GCC_LOCAL_DEPS=deps/local/bin/x86_64-pc-linux-gnu-gcc-10.4.0 
+GCC_LOCAL_DEPS=deps/local/bin/x86_64-pc-linux-gnu-gcc-10.1.0 
 GDB_LOCAL_DEPS=deps/local/bin/gdb 
 endif
 $(info $(GCC_LOCAL_DEPS))
 PIP36_PACKAGE=ipython telnetlib3
-PIP39_PACKAGE=ipython pyelftools pycryptodome
+PIP39_PACKAGE=ipython pyelftools pycryptodome pre-commit
 deps/local/bin/gdb:deps $(GCC_LOCAL_DEPS)
 	make install-gdb-11.2
 	make clean-gdb-11.2
@@ -111,11 +115,14 @@ deps/local/bin/python3.9:deps $(GCC_LOCAL_DEPS)
 	ln deps/local/bin/python3.9 deps/local/bin/python
 	pip3.9 install $(PIP39_PACKAGE)
 	make clean-python-3.9.16
+#scons 4.5.0 breaks gem5 sconstruct
 deps/local/bin/scons:deps/local/bin/python3.9
-	deps/local/bin/pip3.9 install scons
-DEPENDENCIES=$(GCC_LOCAL_DEPS) deps/local/bin/python3.9 deps/local/bin/python3.6 $(GDB_LOCAL_DEPS) deps/local/bin/scons
+	deps/local/bin/pip3.9 install scons==4.3.0
+DEPENDENCIES=$(GCC_LOCAL_DEPS) deps/local/bin/python3.9 $(GDB_LOCAL_DEPS) deps/local/bin/scons
 
+clean-deps:
+	rm -rf deps
 build-deps:$(DEPENDENCIES)
 #BUILD gem5
-build-gem5: $(DEPENDENCIES)
+build-gem5:
 	scons -C gem5 gem5/build/ARM/gem5.opt -j$(JOBS)
