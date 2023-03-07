@@ -123,6 +123,10 @@ DEPENDENCIES=$(GCC_LOCAL_DEPS) deps/local/bin/python3.9 $(GDB_LOCAL_DEPS) deps/l
 clean-deps:
 	rm -rf deps
 build-deps:$(DEPENDENCIES)
+
 #BUILD gem5
 build-gem5:
 	scons -C gem5 gem5/build/ARM/gem5.opt -j$(JOBS)
+
+build-optee:
+	make -C gem5/archisec-platform/application/lib/optee_tf-a
