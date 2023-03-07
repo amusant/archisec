@@ -39,4 +39,14 @@ Generally, it requires:
 * An up-to-date compiler for ARM/AARCH64: typically *aarch64-none-linux-gnu*
 * Tools for building disk image: *mk2fs*,...
 
+# Automatic makefile
+
+There is also a provided makefile that:
+* Download and Build: 
+  * gcc-10.4.0
+  * Python3.6
+  * Python3.9
+* Install specific python package
+* Build gem5 with the environement created
+*  
 
