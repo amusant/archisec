@@ -10,7 +10,7 @@ The branch that you should clone is :
 
 Running the following command:
 
-    git clone git@gitlab.enst.fr:archisec/gem5-lirmm.git -b gem5v22-lirmm-dev --recursive
+    git clone git@gite.lirmm.fr:archi-sec/gem5.git -b gem5v22-lirmm-dev --recursive --remote
 
 
 # Building gem5:
@@ -41,12 +41,24 @@ Generally, it requires:
 
 # Automatic makefile
 
-There is also a provided makefile that:
+Building archisec also features a makefile that:
 * Download and Build: 
   * gcc-10.4.0
-  * Python3.6
   * Python3.9
 * Install specific python package
-* Build gem5 with the environement created
-*  
 
+To do that use :
+
+    make build-deps
+
+It build dependencies and install them in ``deps/local``.
+You can then use ``source env.sh`` to use the environment to build gem5.
+
+
+The makefile also provides rules to automatically build gem5 and optee:
+
+    make build-gem5
+
+And:
+
+    make build-optee build-optee-python
