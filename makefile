@@ -130,3 +130,6 @@ build-gem5:
 
 build-optee:
 	make -C gem5/archisec-platform/application/lib/optee_tf-a -j2
+
+build-optee-python:
+	make -C gem5/archisec-platform/application/lib/optee_tf-a toolchain_python
