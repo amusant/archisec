@@ -117,7 +117,7 @@ deps/local/bin/python3.9:deps $(GCC_LOCAL_DEPS)
 	make clean-python-3.9.16
 #scons 4.5.0 breaks gem5 sconstruct
 deps/local/bin/scons:deps/local/bin/python3.9
-	deps/local/bin/pip3.9 install scons==4.3.0
+	deps/local/bin/pip3.9 install scons==4.3.0 pydot
 DEPENDENCIES=$(GCC_LOCAL_DEPS) deps/local/bin/python3.9 $(GDB_LOCAL_DEPS) deps/local/bin/scons
 
 clean-deps:
