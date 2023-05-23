@@ -127,6 +127,8 @@ build-deps:$(DEPENDENCIES)
 #BUILD gem5
 build-gem5:
 	scons -C gem5 gem5/build/ARM/gem5.opt -j$(JOBS)
+build-gem5-debug:
+	scons -C gem5 gem5/build/ARM/gem5.debug -j$(JOBS)
 
 build-optee:
 	make -C gem5/archisec-platform/application/lib/optee_tf-a -j2
