@@ -10,7 +10,7 @@ The branch that you should clone is :
 
 Running the following command:
 
-    git clone git@gite.lirmm.fr:archi-sec/gem5.git -b gem5v22-lirmm-dev --recursive --remote
+    git clone git@gite.lirmm.fr:archi-sec/gem5.git -b lirmm-master --recursive --remote
 
 
 # Building gem5:
