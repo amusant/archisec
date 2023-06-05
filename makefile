@@ -1,4 +1,5 @@
-include mk/local.mk
+default: build-gem5
+-include mk/local.mk
 PWD=$(realpath $(shell pwd))
 LOCAL=$(PWD)/deps/local
 BIN=$(LOCAL)/bin
@@ -9,7 +10,7 @@ JOBS=10
 
 export PATH:=$(LOCAL)/bin:$(PATH)
 export LD_LIBRARY_PATH=$(LOCAL)/lib:$(LOCAL)/lib32/:$(LOCAL)/lib64
-default: gem5
+
 #only build GCC if it's version is too low for building gem5
 ifeq ($(shell expr $(GCC_LOCAL_VERSION) \>= 8), 0)
 GCC_LOCAL_DEPS=deps/local/bin/x86_64-pc-linux-gnu-gcc-10.1.0 
@@ -27,7 +28,7 @@ build-gem5-%:
 	scons -C gem5 gem5/build/ARM/gem5.$* -j$(JOBS) $(build-gem5-$*-flag)
 
 gem5-ubuntu-deps:
-sudo apt install-y build-essential git m4 scons zlib1g zlib1g-dev \
+	sudo apt install -y build-essential git m4 scons zlib1g zlib1g-dev \
     libprotobuf-dev protobuf-compiler libprotoc-dev libgoogle-perftools-dev \
     python3-dev libboost-all-dev pkg-config
 

@@ -62,3 +62,15 @@ The makefile also provides rules to automatically build gem5 and optee:
 And:
 
     make build-optee build-optee-python
+
+# Ubuntu deps
+
+## For gem5
+To automatically install dependences for ubuntu :
+
+    make gem5-ubuntu-deps 
+
+## For Op-tee
+To automatically build OP-TEE for ubuntu (installing needed dependencies in the process):
+
+    build-optee-ubuntu
