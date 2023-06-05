@@ -33,6 +33,9 @@ GCC_CONFIGURE_CMD= --prefix=$(PWD)/deps/local \
 PYTHON_WGET_URL=https://www.python.org/ftp/python/
 PYTHON_CONFIGURE_CMD=--prefix=$(PWD)/deps/local --enable-optimizations  --enable-shared 
 
+OPENSSL_GIT_URL=https://github.com/openssl/openssl.git
+OPENSSL_CONFIGURE_CMD=--prefix=$(PWD)/deps/local 
+
 PWD=$(realpath $(shell pwd))
 LOCAL=$(PWD)/deps/local
 BIN=$(LOCAL)/bin
@@ -67,6 +70,8 @@ deps/src/gdb-%:deps
 	make deps/dl/gdb-$*.tar.xz URL=$(GDB_FTP_URL)/gdb-$*.tar.xz
 	tar -xf deps/dl/gdb-$*.tar.xz -C $(SRC)
 	rm -rf deps/dl/gdb-$*.tar.xz 
+deps/src/openssl:deps
+	git clone $(OPENSSL_GIT_URL) deps/src/openssl
 #INSTALL AND CLEAN GCC
 install-gcc-%:deps/src/gcc-%
 	cd $< && ./configure $(GCC_CONFIGURE_CMD)
@@ -88,8 +93,12 @@ install-gdb-%:deps/src/gdb-%
 	make -C $< install -j$(JOBS)
 clean-gdb-%:deps/src/gdb-% 
 	rm -rf $<
-
-
+install-openssl:deps/src/openssl
+	cd $< && ./Configure $(OPENSSL_CONFIGURE_CMD)
+	make -C $< -j$(JOBS)
+	make -C $< install -j$(JOBS)
+clean-openssl:deps/src/openssl
+	rm -rf $<
 #DEPENDENCIES
 #BUILDING DEPENCIES
 #only build GCC if it's version is too low for building gem5
@@ -125,13 +134,18 @@ clean-deps:
 build-deps:$(DEPENDENCIES)
 
 #BUILD gem5
-build-gem5:
-	scons -C gem5 gem5/build/ARM/gem5.opt -j$(JOBS)
-build-gem5-debug:
-	scons -C gem5 gem5/build/ARM/gem5.debug -j$(JOBS)
+build-gem5-debug-opt=
+build-gem5-debug-flag=--gprof
+build-gem5:build-gem5-opt
+build-gem5-%:
+	scons -C gem5 gem5/build/ARM/gem5.$* -j$(JOBS) $(build-gem5-$*-flag)
 
+#FAST Set up
+build-optee-ubuntu-apt:
+	make -C gem5/archisec-platform/application/lib/optee_tf-a dependencies-ubuntu
 build-optee:
 	make -C gem5/archisec-platform/application/lib/optee_tf-a -j2
-
 build-optee-python:
 	make -C gem5/archisec-platform/application/lib/optee_tf-a toolchain_python
+
+build-optee-ubuntu:build-optee-ubuntu-apt build-optee build-optee-python

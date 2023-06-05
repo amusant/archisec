@@ -6,6 +6,10 @@
         "list.h": "c",
         "types.h": "c",
         "kernel.h": "c",
-        "sysinfo.h": "c"
-    }
+        "sysinfo.h": "c",
+        "*.ipp": "cpp"
+    },
+    "C_Cpp.default.includePath": [
+       "gem5/src/","gem5/include/"
+    ],
 }
