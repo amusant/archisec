@@ -108,7 +108,7 @@ GDB_LOCAL_DEPS=deps/local/bin/gdb
 endif
 $(info $(GCC_LOCAL_DEPS))
 PIP36_PACKAGE=ipython telnetlib3
-PIP39_PACKAGE=ipython pyelftools pycryptodome pre-commit
+PIP39_PACKAGE=ipython pyelftools pycryptodome pre-commit pydot
 deps/local/bin/gdb:deps $(GCC_LOCAL_DEPS)
 	make install-gdb-11.2
 	make clean-gdb-11.2
@@ -126,7 +126,7 @@ deps/local/bin/python3.9:deps $(GCC_LOCAL_DEPS)
 	make clean-python-3.9.16
 #scons 4.5.0 breaks gem5 sconstruct
 deps/local/bin/scons:deps/local/bin/python3.9
-	deps/local/bin/pip3.9 install scons==4.3.0 pydot
+	deps/local/bin/pip3.9 install scons==4.3.0 
 DEPENDENCIES=$(GCC_LOCAL_DEPS) deps/local/bin/python3.9 $(GDB_LOCAL_DEPS) deps/local/bin/scons
 
 clean-deps:
