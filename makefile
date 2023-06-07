@@ -36,8 +36,8 @@ gem5-ubuntu-deps:
 build-optee-ubuntu-apt:
 	make -C gem5/archisec-platform/application/lib/optee_tf-a dependencies-ubuntu
 build-optee:
-	make -C gem5/archisec-platform/application/lib/optee_tf-a -j2
+	make -C gem5/archisec/plat/optee_tf-a -j2
 build-optee-python:
-	make -C gem5/archisec-platform/application/lib/optee_tf-a toolchain_python
-
+	make -C gem5/archisec/plat/optee_tf-a toolchain_python
+	
 build-optee-ubuntu:build-optee-ubuntu-apt build-optee-python build-optee
