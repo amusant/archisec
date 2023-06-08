@@ -31,7 +31,7 @@ GCC_CONFIGURE_CMD= --prefix=$(PWD)/deps/local \
 
 
 PYTHON_WGET_URL=https://www.python.org/ftp/python/
-PYTHON_CONFIGURE_CMD=--prefix=$(PWD)/deps/local --enable-optimizations  --enable-shared 
+PYTHON_CONFIGURE_CMD=--prefix=$(PWD)/deps/local --enable-optimizations  
 
 OPENSSL_GIT_URL=https://github.com/openssl/openssl.git
 OPENSSL_CONFIGURE_CMD=--prefix=$(PWD)/deps/local 
@@ -67,20 +67,26 @@ install-gcc-%:deps/src/gcc-%
 clean-gcc-%:deps/src/gcc-% 
 	rm -rf $<
 #INSTALL and CLEAN Python
-install-python-%:deps/src/Python-%
-	cd $< && ./configure $(PYTHON_CONFIGURE_CMD)
+install-python-%:deps/src/Python-% $(GCC_LOCAL_DEPS)
+	cd $< && ./configure $(PYTHON_CONFIGURE_CMD) --enable-shared --with-suffix=d
+	make -C $< clean
+	make -C $< -j$(JOBS)
+	make -C $< install -j$(JOBS)
+install-python-static-%:deps/src/Python-% $(GCC_LOCAL_DEPS)
+	cd $< && ./configure $(PYTHON_CONFIGURE_CMD) --disable-shared 
+	make -C $< clean
 	make -C $< -j$(JOBS)
 	make -C $< install -j$(JOBS)
 clean-python-%:deps/src/Python-% 
 	rm -rf $<
 #INSTALL and CLEAN GDB
-install-gdb-%:deps/src/gdb-%
+install-gdb-%:deps/src/gdb-% $(GCC_LOCAL_DEPS)
 	cd $< && ./configure $(GDB_CONFIGURE_CMD)
 	make -C $< -j$(JOBS)
 	make -C $< install -j$(JOBS)
 clean-gdb-%:deps/src/gdb-% 
 	rm -rf $<
-install-openssl:deps/src/openssl
+install-openssl:deps/src/openssl $(GCC_LOCAL_DEPS)
 	cd $< && ./Configure $(OPENSSL_CONFIGURE_CMD)
 	make -C $< -j$(JOBS)
 	make -C $< install -j$(JOBS)
@@ -92,21 +98,25 @@ clean-openssl:deps/src/openssl
 $(info $(GCC_LOCAL_DEPS))
 PIP36_PACKAGE=ipython telnetlib3
 PIP39_PACKAGE=ipython pyelftools pycryptodome pre-commit pydot
-deps/local/bin/gdb:deps $(GCC_LOCAL_DEPS)
+deps/local/bin/gdb:
 	make install-gdb-11.2
 	make clean-gdb-11.2
-deps/local/bin/x86_64-pc-linux-gnu-gcc-%:deps
+deps/local/bin/x86_64-pc-linux-gnu-gcc-%:
 	make install-gcc-$*
 	make clean-gcc-$*
-deps/local/bin/python3.6:deps $(GCC_LOCAL_DEPS)
+deps/local/bin/python3.6:
 	make install-python-3.6.15
 	pip3.6 install $(PIP36_PACKAGE)
 	make clean-python-3.6.15
-deps/local/bin/python3.9:deps $(GCC_LOCAL_DEPS)
+deps/local/bin/python3.9: 
 	make install-python-3.9.16
+	make install-python-static-3.9.16
 	ln deps/local/bin/python3.9 deps/local/bin/python
 	pip3.9 install $(PIP39_PACKAGE)
 	make clean-python-3.9.16
+deps/local/lib/libssl.so:
+	make install-openssl
+	make clean-openssl
 #scons 4.5.0 breaks gem5 sconstruct
 deps/local/bin/scons:deps/local/bin/python3.9
 	deps/local/bin/pip3.9 install scons==4.3.0 

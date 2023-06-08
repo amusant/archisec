@@ -16,7 +16,7 @@ ifeq ($(shell expr $(GCC_LOCAL_VERSION) \>= 8), 0)
 GCC_LOCAL_DEPS=deps/local/bin/x86_64-pc-linux-gnu-gcc-10.1.0 
 GDB_LOCAL_DEPS=deps/local/bin/gdb 
 endif
-DEPENDENCIES=$(GCC_LOCAL_DEPS) deps/local/bin/python3.9 $(GDB_LOCAL_DEPS) deps/local/bin/scons
+DEPENDENCIES=$(GCC_LOCAL_DEPS) deps/local/bin/python3.9 $(GDB_LOCAL_DEPS) deps/local/bin/scons deps/local/lib/libssl.so
 
 build-deps:$(DEPENDENCIES)
 
@@ -39,5 +39,5 @@ build-optee:
 	make -C gem5/archisec/plat/optee_tf-a -j2
 build-optee-python:
 	make -C gem5/archisec/plat/optee_tf-a toolchain_python
-	
+
 build-optee-ubuntu:build-optee-ubuntu-apt build-optee-python build-optee
