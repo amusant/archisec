@@ -24,6 +24,7 @@ build-deps:$(DEPENDENCIES)
 build-gem5-debug-opt=
 build-gem5-debug-flag=--gprof
 build-gem5:build-gem5-opt
+build-python:deps/local/bin/scons
 build-gem5-%:
 	scons -C gem5 gem5/build/ARM/gem5.$* -j$(JOBS) $(build-gem5-$*-flag)
 

@@ -109,8 +109,8 @@ deps/local/bin/python3.6:
 	pip3.6 install $(PIP36_PACKAGE)
 	make clean-python-3.6.15
 deps/local/bin/python3.9: 
-	make install-python-3.9.16
 	make install-python-static-3.9.16
+	make install-python-3.9.16
 	ln deps/local/bin/python3.9 deps/local/bin/python
 	pip3.9 install $(PIP39_PACKAGE)
 	make clean-python-3.9.16
