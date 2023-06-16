@@ -6,8 +6,7 @@ BIN=$(LOCAL)/bin
 SRC=$(PWD)/deps/src
 DL=$(PWD)/deps/dl
 ENV_SH=$(PWD)/env.sh
-JOBS=10
-
+JOBS:=$(shell echo $$(( $(shell nproc) > 10 ?  10 : $(shell nproc))))
 export PATH:=$(LOCAL)/bin:$(PATH)
 export LD_LIBRARY_PATH=$(LOCAL)/lib:$(LOCAL)/lib32/:$(LOCAL)/lib64
 
@@ -15,6 +14,8 @@ export LD_LIBRARY_PATH=$(LOCAL)/lib:$(LOCAL)/lib32/:$(LOCAL)/lib64
 ifeq ($(shell expr $(GCC_LOCAL_VERSION) \>= 8), 0)
 GCC_LOCAL_DEPS=deps/local/bin/x86_64-pc-linux-gnu-gcc-10.1.0 
 GDB_LOCAL_DEPS=deps/local/bin/gdb 
+export CC=gcc-10 
+export CXX=g++-10
 endif
 DEPENDENCIES=$(GCC_LOCAL_DEPS) deps/local/bin/python3.9 $(GDB_LOCAL_DEPS) deps/local/bin/scons deps/local/lib/libssl.so
 
@@ -26,7 +27,7 @@ build-gem5-debug-flag=--gprof
 build-gem5:build-gem5-opt
 build-python:deps/local/bin/scons
 build-gem5-%:
-	scons -C gem5 gem5/build/ARM/gem5.$* -j$(JOBS) $(build-gem5-$*-flag)
+	scons -C gem5 gem5/build/ARM/gem5.$* -j$(JOBS) $(build-gem5-$*-flag) 
 
 gem5-ubuntu-deps:
 	sudo apt install -y build-essential git m4 scons zlib1g zlib1g-dev \
