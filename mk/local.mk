@@ -123,6 +123,8 @@ deps/local/lib/libssl.so:
 deps/local/bin/scons:deps/local/bin/python3.9
 	deps/local/bin/pip3.9 install scons==4.3.0 
 
+gcc-specs:
+	gcc-10 -dumpspecs 
 
 clean-deps:
 	rm -rf deps
