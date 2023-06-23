@@ -27,6 +27,8 @@ build-gem5:build-gem5-opt
 build-python:deps/local/bin/scons
 build-gem5-%:
 	scons -C gem5 gem5/build/ARM/gem5.$* -j$(JOBS) $(build-gem5-$*-flag)
+clean-gem5:
+	rm -rf gem5/build/
 
 gem5-ubuntu-deps:
 	sudo apt install -y build-essential git m4 scons zlib1g zlib1g-dev \
