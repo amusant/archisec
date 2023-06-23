@@ -6,17 +6,18 @@ BIN=$(LOCAL)/bin
 SRC=$(PWD)/deps/src
 DL=$(PWD)/deps/dl
 ENV_SH=$(PWD)/env.sh
-JOBS=10
-
+JOBS:=$(shell echo $$(( $(shell nproc) > 10 ?  10 : $(shell nproc))))
 export PATH:=$(LOCAL)/bin:$(PATH)
 export LD_LIBRARY_PATH=$(LOCAL)/lib:$(LOCAL)/lib32/:$(LOCAL)/lib64
-
+export C_INCLUDE_PATH=$(LOCAL)/include
 #only build GCC if it's version is too low for building gem5
 ifeq ($(shell expr $(GCC_LOCAL_VERSION) \>= 8), 0)
 GCC_LOCAL_DEPS=deps/local/bin/x86_64-pc-linux-gnu-gcc-10.1.0 
 GDB_LOCAL_DEPS=deps/local/bin/gdb 
+export CC=gcc-10 
+export CXX=g++-10
 endif
-DEPENDENCIES=$(GCC_LOCAL_DEPS) deps/local/bin/python3.9 $(GDB_LOCAL_DEPS) deps/local/bin/scons deps/local/lib/libssl.so
+DEPENDENCIES=$(GCC_LOCAL_DEPS) deps/local/bin/python3.9 $(GDB_LOCAL_DEPS) deps/local/bin/scons
 
 build-deps:$(DEPENDENCIES)
 
@@ -41,6 +42,6 @@ build-optee-ubuntu-apt:
 build-optee:
 	make -C gem5/archisec/plat/optee_tf-a -j2
 build-optee-python:
-	make -C gem5/archisec/plat/optee_tf-a toolchain_python
+	make -C gem5/archisec/plat/arm-toolchain python
 
 build-optee-ubuntu:build-optee-ubuntu-apt build-optee-python build-optee

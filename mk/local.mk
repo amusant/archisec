@@ -61,9 +61,11 @@ deps/src/openssl:deps
 	git clone $(OPENSSL_GIT_URL) deps/src/openssl
 #INSTALL AND CLEAN GCC
 install-gcc-%:deps/src/gcc-%
-	cd $< && ./configure $(GCC_CONFIGURE_CMD)
+	cd $< && ./configure $(GCC_CONFIGURE_CMD) --program-suffix=-$(word 1,$(subst ., ,$*))
 	make -C $< -j$(JOBS)
 	make -C $< install -j$(JOBS)
+	ln -s $(PWD)/deps/local/bin/gcc-10 $(PWD)/deps/local/bin/gcc
+	ln -s $(PWD)/deps/local/bin/g++-10 $(PWD)/deps/local/bin/g++
 clean-gcc-%:deps/src/gcc-% 
 	rm -rf $<
 #INSTALL and CLEAN Python
@@ -121,6 +123,8 @@ deps/local/lib/libssl.so:
 deps/local/bin/scons:deps/local/bin/python3.9
 	deps/local/bin/pip3.9 install scons==4.3.0 
 
+gcc-specs:
+	gcc-10 -dumpspecs 
 
 clean-deps:
 	rm -rf deps
