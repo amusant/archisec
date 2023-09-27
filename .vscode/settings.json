@@ -7,9 +7,18 @@
         "types.h": "c",
         "kernel.h": "c",
         "sysinfo.h": "c",
-        "*.ipp": "cpp"
+        "*.ipp": "cpp",
+        "socket": "cpp",
+        "*.inc": "cpp",
+        "*.tcc": "cpp",
+        "fstream": "cpp",
+        "*.in": "cpp",
+        "new": "cpp",
+        "bitset": "cpp",
+        "__tree": "cpp",
+        "set": "cpp"
     },
     "C_Cpp.default.includePath": [
-       "gem5/src/","gem5/include/"
+       "gem5/src/","gem5/include/","gem5/build/ARM",
     ],
 }
