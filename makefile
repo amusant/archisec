@@ -3,25 +3,9 @@ DEFAULT_LD_LIBRARY_PATH:=$(LD_LIBRARY_PATH)
 default: build-gem5
 -include mk/local.mk
 
-BIN=$(LOCAL)/bin
-SRC=$(PWD)/deps/src
-DL=$(PWD)/deps/dl
-ENV_SH=$(PWD)/env.sh
 JOBS?=$(shell echo $$(( $(shell nproc) > 10 ?  10 : $(shell nproc))))
 
-#export PATH:=$(LOCAL)/bin:$(PATH)
-TOOLCHAIN_SET= PATH=$(NEW_PATH)  LD_LIBRARY_PATH=$(NEW_LD_LIBRARY_PATH) C_INCLUDE_PATH=$(NEW_C_INCLUDE_PATH)
-#export LD_LIBRARY_PATH:=$(LOCAL)/lib:$(LOCAL)/lib64
-#export C_INCLUDE_PATH:=$(LOCAL)/include
-#only build GCC if it's version is too low for building gem5
-ifeq ($(shell expr $(GCC_LOCAL_VERSION) \>= 8), 0)
-GCC_LOCAL_DEPS=deps/local/bin/x86_64-pc-linux-gnu-gcc-10.1.0 
-GDB_LOCAL_DEPS=deps/local/bin/gdb 
-NEW_GCC=gcc-$(GCC_INSTALL_VERSION)
-NEW_GXX=g++-$(GCC_INSTALL_VERSION)
-export CC=$(NEW_GCC)
-export CXX=$(NEW_GXX)
-endif
+
 DEPENDENCIES=$(GCC_LOCAL_DEPS) deps/local/bin/python3.9 $(GDB_LOCAL_DEPS) deps/local/bin/scons
 
 build-deps:$(DEPENDENCIES)
@@ -34,9 +18,14 @@ build-gem5-fast-flag=LINKFLAGS=-"rdynamic"
 build-gem5:build-gem5-opt
 build-python:deps/local/bin/scons
 build-gem5-%:
-	$(TOOLCHAIN_SET) scons -C gem5 gem5/build/ARM/gem5.$* -j$(JOBS) $(build-gem5-$*-flag) 
+	$(TOOLCHAIN_SET) scons -C gem5 gem5/build/ARM/gem5.$* -j$(JOBS) $(build-gem5-$*-flag)
+
+build-gem5-%-prof:
+	$(TOOLCHAIN_SET) scons -C gem5 gem5/build/ARM/gem5.$* -j$(JOBS) --gprof $(build-gem5-$*-flag) 
 clean-gem5-%:
 	$(TOOLCHAIN_SET) scons -C gem5 -c gem5/build/ARM/gem5.$* -j$(JOBS) 
+build-all-gprof:build-gem5-fast-prof build-gem5-debug-prof build-gem5-opt-prof
+clean-all:clean-gem5-fast clean-gem5-debug clean-gem5-opt
 
 gem5-ubuntu-deps:
 	sudo apt install -y build-essential git m4 scons zlib1g zlib1g-dev \
