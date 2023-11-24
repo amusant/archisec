@@ -1,7 +1,7 @@
 DEFAULT_PATH:=$(PATH)
 DEFAULT_LD_LIBRARY_PATH:=$(LD_LIBRARY_PATH)
 default: build-gem5
--include mk/local.mk
+-include mk/main.mk
 
 JOBS?=$(shell echo $$(( $(shell nproc) > 10 ?  10 : $(shell nproc))))
 

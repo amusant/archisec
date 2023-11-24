@@ -48,7 +48,8 @@
         "typeinfo": "cpp",
         "valarray": "cpp",
         "variant": "cpp",
-        "*.tpp": "cpp"
+        "*.tpp": "cpp",
+        "span": "cpp"
     },
     "C_Cpp.default.includePath": [
        "gem5/src/","gem5/include/","gem5/build/ARM",

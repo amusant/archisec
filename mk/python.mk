@@ -36,6 +36,5 @@ deps/local/bin/python3.9:
 	$(TOOLCHAIN_SET) pip3.9 install $(PIP39_PACKAGE)
 	make clean-python-3.9.16
 
-
 deps/local/bin/scons:deps/local/bin/python3.9
 	$(BIN)/pip3.9 install scons==4.3.0 
