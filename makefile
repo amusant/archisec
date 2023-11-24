@@ -27,16 +27,19 @@ DEPENDENCIES=$(GCC_LOCAL_DEPS) deps/local/bin/python3.9 $(GDB_LOCAL_DEPS) deps/l
 build-deps:$(DEPENDENCIES)
 
 #BUILD gem5
-build-gem5-opt-flag=LINKFLAGS="-rdynamic" --gprof
-build-gem5-debug-flag=LINKFLAGS="-rdynamic" --gprof
+build-gem5.opt-flag=LINKFLAGS="-rdynamic" --gprof
+build-gem5.debug-flag=LINKFLAGS="-rdynamic" --gprof
 #improving fast computation
-build-gem5-fast-flag=LINKFLAGS=-"rdynamic" --gprof
+build-gem5.fast-flag=LINKFLAGS=-"rdynamic" --gprof
 
-build-gem5:build-gem5-opt
+build-gem5:build-gem5.opt
 build-python:deps/local/bin/scons
-build-gem5.%:
-	$(TOOLCHAIN_SET) scons -C gem5 gem5/build/ARM/gem5.$* -j$(JOBS) $(build-gem5-$*-flag) 
+
+#BUILD gem5
 build-gem5-all: build-gem5.opt build-gem5.debug build-gem5.fast
+clean-gem5-all: clean-gem5.opt clean-gem5.debug clean-gem5.fast
+build-gem5.%:
+	$(TOOLCHAIN_SET) scons -C gem5 gem5/build/ARM/gem5.$* -j$(JOBS) $(build-gem5.$*-flag) 
 clean-gem5.%:
 	$(TOOLCHAIN_SET) scons -C gem5 -c gem5/build/ARM/gem5.$* -j$(JOBS) 
 
