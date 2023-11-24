@@ -1,7 +1,7 @@
 DEFAULT_PATH:=$(PATH)
 DEFAULT_LD_LIBRARY_PATH:=$(LD_LIBRARY_PATH)
 default: build-gem5
--include mk/local.mk
+-include mk/main.mk
 
 BIN=$(LOCAL)/bin
 SRC=$(PWD)/deps/src
