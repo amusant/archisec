@@ -1,9 +1,6 @@
+-include mk/common.mk
 OPENSSL_GIT_URL=https://github.com/openssl/openssl.git
 OPENSSL_CONFIGURE_CMD=--prefix=$(PREFIX)  
-
-#COPY SOURCE
-deps/src/openssl:deps
-	git clone $(OPENSSL_GIT_URL) $@
 
 install-openssl:deps/src/openssl $(GCC_LOCAL_DEPS)
 	cd $< && ./Configure $(OPENSSL_CONFIGURE_CMD)

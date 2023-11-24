@@ -1,2 +1,6 @@
 deps/
+<<<<<<< HEAD
+=======
+gmon.out
+>>>>>>> cbd30092b4321add518b7d78b4f49b579bbbaf9c
 *.log

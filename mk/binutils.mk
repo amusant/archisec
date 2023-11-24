@@ -14,8 +14,8 @@ $(SRC)/binutils:
 	
 
 build-binutils:$(SRC)/binutils
-	cd $< && ./configure $(BINUTILS_CONFIGURE)
-	make -C $<
+	$(TOOLCHAIN_SET) cd $< && $(TOOLCHAIN_SET) ./configure $(BINUTILS_CONFIGURE)
+	$(TOOLCHAIN_SET) make -C $< -j$(JOBS)
 
 install-binutils:build-binutils
-	make -C $(SRC)/binutils install
+	$(TOOLCHAIN_SET) make -C $(SRC)/binutils install -j$(JOBS)
