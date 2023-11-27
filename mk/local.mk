@@ -22,11 +22,6 @@ export CXX=$(NEW_GXX)
 endif
 
 
-HOST=x86_64-pc-linux-gnu 
-TARGET=x86_64-pc-linux-gnu
-BUILD=x86_64-pc-linux-gnu
-
-
 
 -include mk/gcc.mk
 -include mk/glibc.mk
