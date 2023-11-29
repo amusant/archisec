@@ -9,9 +9,8 @@ OLD_GXX=g++
 #export C_INCLUDE_PATH:=$(LOCAL)/include
 #only build GCC if it's version is too low for building gem5
 GCC_LOCAL_VERSION=$(shell expr `gcc -dumpversion | cut -f1 -d.`)
-GCC_INSTALL_FULL_VERSION=11.3.0#10.1.0
-GCC_INSTALL_VERSION=11
 
+#Enforce using a newer version if GCC version is lower than 8
 ifeq ($(shell expr $(GCC_LOCAL_VERSION) \>= 8), 0)
 GCC_LOCAL_DEPS=deps/local/bin/x86_64-pc-linux-gnu-gcc-$(GCC_INSTALL_FULL_VERSION)
 GDB_LOCAL_DEPS=deps/local/bin/gdb 

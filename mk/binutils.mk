@@ -1,10 +1,7 @@
 
 -include mk/common.mk
 
-PREFIX=$(PWD)/deps/local
-HOST=x86_64-pc-linux-gnu 
-TARGET=x86_64-pc-linux-gnu
-BUILD=x86_64-pc-linux-gnu
+
 BINUTILS_URL=git://sourceware.org/git/binutils-gdb.git
 BINUTILS_VERSION=binutils-2_40
 BINUTILS_CONFIGURE=--prefix=$(PREFIX) --host=$(HOST) --target=$(TARGET)

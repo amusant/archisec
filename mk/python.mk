@@ -2,9 +2,10 @@
 PYTHON_WGET_URL=https://www.python.org/ftp/python/
 PYTHON_CONFIGURE_CMD=--prefix=$(PREFIX) --enable-optimizations
 
-
+PYTHON_39_VERSION=3.9.16
+PYTHON_36_VERSION=3.6.15
 PIP36_PACKAGE=ipython telnetlib3
-PIP39_PACKAGE=ipython pyelftools pycryptodome pre-commit pydot cryptography
+PIP39_PACKAGE=ipython pyelftools pycryptodome pre-commit pydot cryptography matplotlib numpy 
 
 
 $(SRC)/Python-%:deps
@@ -25,16 +26,16 @@ install-python-static-%:$(SRC)/Python-% $(GCC_LOCAL_DEPS)
 clean-python-%:$(SRC)/Python-% 
 	rm -rf $<
 deps/local/bin/python3.6:
-	make install-python-3.6.15
+	make install-python-$(PYTHON_36_VERSION)
 	pip3.6 install $(PIP36_PACKAGE)
-	make clean-python-3.6.15
+	make clean-python-$(PYTHON_36_VERSION)
 deps/local/bin/python3.9: 
-	make install-python-static-3.9.16
-	make install-python-3.9.16
+	make install-python-static-$(PYTHON_39_VERSION)
+	make install-python-$(PYTHON_39_VERSION)
 	rm -f deps/local/bin/python
 	ln deps/local/bin/python3.9 deps/local/bin/python
 	$(TOOLCHAIN_SET) pip3.9 install $(PIP39_PACKAGE)
-	make clean-python-3.9.16
+	make clean-python-$(PYTHON_39_VERSION)
 
 deps/local/bin/scons:deps/local/bin/python3.9
 	$(BIN)/pip3.9 install scons==4.3.0 
