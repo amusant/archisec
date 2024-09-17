@@ -14,9 +14,10 @@ build-deps:$(DEPENDENCIES)
 build-gem5.opt-flag=LINKFLAGS="-rdynamic" --gprof
 build-gem5.debug-flag=LINKFLAGS="-rdynamic" --gprof
 #improving fast computation
-build-gem5.fast-flag=LINKFLAGS=-"rdynamic" --gprof
+build-gem5.fast-flag=LINKFLAGS=-"rdynamic"
 
 build-gem5:build-gem5.opt
+	
 build-python:deps/local/bin/scons
 
 #BUILD gem5
