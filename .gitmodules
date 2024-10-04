@@ -2,3 +2,7 @@
 	path = gem5
     branch = lirmm-master
 	url = ../gem5.git
+[submodule "archisec"]
+	path = archisec
+	url = ../archisec-platform.git
+	branch = lirmm-master
