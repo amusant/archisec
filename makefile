@@ -2,6 +2,7 @@ DEFAULT_PATH:=$(PATH)
 DEFAULT_LD_LIBRARY_PATH:=$(LD_LIBRARY_PATH)
 default: build-gem5
 -include mk/main.mk
+-include mk/archi-test/main.mk
 
 JOBS?=$(shell echo $$(( $(shell nproc) > 10 ?  10 : $(shell nproc))))
 
@@ -37,9 +38,6 @@ gem5-ubuntu-deps:
 #OPTEE-Auto-setup
 build-optee-ubuntu-apt:
 	make -C gem5/archisec-platform/application/lib/optee_tf-a dependencies-ubuntu
-build-optee:
-	CC=gcc CXX=g++ make -C gem5/archisec/plat/optee_tf-a 
-build-optee-python:
-	make -C gem5/archisec/plat/arm-toolchain python
 
-build-optee-ubuntu:build-optee-ubuntu-apt build-optee-python build-optee
+
+build-optee-ubuntu:build-optee-ubuntu-apt 

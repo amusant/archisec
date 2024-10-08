@@ -1,19 +1,68 @@
 # How to build the Archisec platform
-The Archisec platform is composed of 3 parts:
+The Archisec platform is composed of 2 parts:
 * the gem5 repo and its dependencies (Ramulator, SimPoint...)
 * the archisec platform repo.
 
-You can clone directly the gem5 repo recursively to also clone the archisec platform.
+Clone this repository recursively to import all the element of archisec.
 
-The branch that you should clone is :
-* gem5v22-lirmm-dev
-
-Running the following command:
-
-    git clone git@gite.lirmm.fr:archi-sec/gem5.git -b lirmm-master --recursive --remote
+    git clone git@gitlab.enst.fr:archisec/building-archisec.git --recursive
 
 
-# Building gem5:
+# Building archisec platform
+This repository also contains makefile to build and test the archisec platform.
+
+To build gem5 you can use:
+    make build-gem5-all
+
+
+# Using the platform:
+The platform has various requirements depending on the example built.
+Generally, it requires:
+* An up-to-date compiler for ARM/AARCH64: typically *aarch64-none-linux-gnu*
+* Tools for building disk image: *mk2fs*,...
+
+Examples typically try to import the necessary tools but this is not mandatory.
+
+
+# Testing and building specific platform demo
+
+## OP-TEE vexpress platform
+
+## OP-TEE rockchip
+Our rockchip-platform reproduces the RK3399 SoC from Rockchip on the Rockpi 4 C+.
+The produced bootrom can be flash to a SD card to run the same sceneraio on a real hardware.
+
+To build the basic bootrom you need to run:
+
+    make build-optee-rk
+
+To run a boot demo and test this platform you can run: 
+
+    make test-optee-rk-boot
+
+
+
+# Importing and building dependencies
+
+Building archisec also features a makefile that:
+* Download and Build: 
+  * gcc-10.4.0
+  * Python3.9
+* Install specific python package
+
+This makefile is helpful when you want to build and run gem5 natively without needed
+to install dependencies at the system-level.
+
+To build the necessary depencies for gem5, run:
+
+    make build-deps
+
+This command build dependencies and install them in ``deps/local``.
+You can then use ``source env.sh`` to use the environment to build gem5.
+
+
+
+# Building gem5 manually:
 
 Gem5 requires :
 * Scons version 3.0 or newer
@@ -33,37 +82,8 @@ You can add the following argument if you're facing issues with scons detecting 
 
     scons build/ARM/gem5.opt -j8 LDFLAGS_EXTRA=-rdynamic PYTHON_CONFIG=$PYTHON39D_CONFIG
 
-# Using the platform:
-The platform has various requirements depending on the example built.
-Generally, it requires:
-* An up-to-date compiler for ARM/AARCH64: typically *aarch64-none-linux-gnu*
-* Tools for building disk image: *mk2fs*,...
-
-# Automatic makefile
-
-Building archisec also features a makefile that:
-* Download and Build: 
-  * gcc-10.4.0
-  * Python3.9
-* Install specific python package
-
-To do that use :
-
-    make build-deps
-
-It build dependencies and install them in ``deps/local``.
-You can then use ``source env.sh`` to use the environment to build gem5.
-
-
-The makefile also provides rules to automatically build gem5 and optee:
-
-    make build-gem5
-
-And:
-
-    make build-optee build-optee-python
-
-# Ubuntu deps
+# Ubuntu dependancies
+To install the necessary package at the system level for ubuntu, this package also provide the following commands.
 
 ## For gem5
 To automatically install dependences for ubuntu :

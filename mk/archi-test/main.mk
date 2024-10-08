@@ -1,0 +1,2 @@
+-include mk/archi-test/rockchip.mk
+-include mk/archi-test/optee.mk
