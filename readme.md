@@ -11,9 +11,19 @@ Clone this repository recursively to import all the element of archisec.
 # Building archisec platform
 This repository also contains makefile to build and test the archisec platform.
 
-To build gem5 you can use:
+To build our gem5, provided that its repo was cloned, you can use:
+
     make build-gem5-all
 
+You can also use:
+
+    make build-gem5.opt 
+
+    make build-gem5.fast 
+
+    make build-gem5.debug
+
+To build each gem5 version independantly. 
 
 # Using the platform:
 The platform has various requirements depending on the example built.
@@ -25,8 +35,22 @@ Examples typically try to import the necessary tools but this is not mandatory.
 
 
 # Testing and building specific platform demo
+In building archisec, you can find quick makefile command to test
+and run archisec platform example.
 
+You can check each individual example for more detail and more control
+over the scenario being run.
 ## OP-TEE vexpress platform
+We developped a basic OP-TEE platform compatible with gem5.
+It relies on the Vexpress specifications that gem5 ARM implementation follow.
+
+You can build this platform with:
+
+    make build-optee-python build-optee
+
+You can test this platform boot with:
+
+    make test-optee-vexpress-boot
 
 ## OP-TEE rockchip
 Our rockchip-platform reproduces the RK3399 SoC from Rockchip on the Rockpi 4 C+.
@@ -39,6 +63,7 @@ To build the basic bootrom you need to run:
 To run a boot demo and test this platform you can run: 
 
     make test-optee-rk-boot
+
 
 
 
