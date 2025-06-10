@@ -54,4 +54,5 @@
     "C_Cpp.default.includePath": [
        "gem5/src/","gem5/include/","gem5/build/ARM",
     ],
+    "cmake.sourceDirectory": "/home/forcioli/telecom/exp/building-archisec/gem5/ext/dsent",
 }
