@@ -3,10 +3,10 @@ OPTEE_RK_DEMO_DIR=archisec/application/example/optee-4.4-rk-attack
 
 #Building the OP-TEE bootrom for the rockchip platform
 build-optee-rk-toolchain:
-	make -C $(OPTEE_RK_DIR) toolchains toolchains_python toolchains_openssl JOBS=$(JOBS)
+	make -C $(OPTEE_RK_DIR) toolchains toolchains_python  toolchains_pip_install_default toolchains_openssl JOBS=$(JOBS)
 
 build-optee-rk: build-optee-rk-toolchain
-	make -C $(OPTEE_RK_DIR) rk-build-optee-3.21.0 rk-build-optee-4.4.0 JOBS=$(JOBS)
+	make -C $(OPTEE_RK_DIR) rk-build-optee-3.21.0-all rk-build-optee-4.4.0-all JOBS=$(JOBS)
 
 #Lauching boot demo for optee-rk-demo
 
