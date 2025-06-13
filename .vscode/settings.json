@@ -49,10 +49,24 @@
         "valarray": "cpp",
         "variant": "cpp",
         "*.tpp": "cpp",
-        "span": "cpp"
+        "span": "cpp",
+        "time.h": "c",
+        "time_t.h": "c",
+        "*.def": "cpp",
+        "cctype": "cpp",
+        "cinttypes": "cpp",
+        "cstdarg": "cpp",
+        "cstdio": "cpp",
+        "cstring": "cpp",
+        "cwchar": "cpp",
+        "forward_list": "cpp",
+        "istream": "cpp",
+        "limits": "cpp",
+        "ostream": "cpp",
+        "typeindex": "cpp"
     },
     "C_Cpp.default.includePath": [
        "gem5/src/","gem5/include/","gem5/build/ARM",
     ],
-    "cmake.sourceDirectory": "/home/forcioli/telecom/exp/building-archisec/gem5/ext/dsent",
+    "cmake.sourceDirectory": "",
 }
