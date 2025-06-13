@@ -4,6 +4,7 @@ default: build-gem5
 -include mk/main.mk
 -include mk/archi-test/main.mk
 
+#JOBS=MAX(nproc,10)
 JOBS?=$(shell echo $$(( $(shell nproc) > 10 ?  10 : $(shell nproc))))
 
 

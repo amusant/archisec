@@ -68,5 +68,5 @@
     "C_Cpp.default.includePath": [
        "gem5/src/","gem5/include/","gem5/build/ARM",
     ],
-    "cmake.sourceDirectory": "/cal/homes/forcioli/HomeUsers/building-archisec/archisec/plat/optee_tf-a/optee_benchmark",
+    "cmake.sourceDirectory": "",
 }
