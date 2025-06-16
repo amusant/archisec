@@ -8,6 +8,9 @@ build-optee-rk-toolchain:
 build-optee-rk: build-optee-rk-toolchain
 	make -C $(OPTEE_RK_DIR) rk-build-all-optee-3.21.0 rk-build-all-optee-4.4.0 JOBS=$(JOBS)
 
+build-optee-rk-wsl: build-optee-rk-toolchain
+	make -C $(OPTEE_RK_DIR) rk-build-all-wsl-optee-3.21.0 rk-build-all-wsl-optee-4.4.0 JOBS=$(JOBS)
+
 #Lauching boot demo for optee-rk-demo
 
 test-optee-rk-boot:
