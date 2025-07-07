@@ -66,7 +66,7 @@
         "typeindex": "cpp"
     },
     "C_Cpp.default.includePath": [
-       "gem5/src/","gem5/include/","gem5/build/ARM",
+       "gem5/src/","gem5/ext/","gem5/include/","gem5/build/ARM",
     ],
     "cmake.sourceDirectory": "",
 }
