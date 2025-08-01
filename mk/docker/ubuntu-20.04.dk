@@ -1,0 +1,59 @@
+FROM ubuntu:20.04
+
+ENV TERM linux
+ENV DEBIAN_FRONTEND noninteractive
+
+
+ARG USER_ID
+ARG GROUP_ID
+ARG USERNAME
+
+RUN addgroup --gid $GROUP_ID raz
+RUN adduser --disabled-password --gecos '' --uid $USER_ID --gid $GROUP_ID $USERNAME
+
+RUN apt-get update
+#ohmyzsh
+RUN apt-get install -y  zsh curl git zip tar
+RUN sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" --unattended
+RUN sed -i 's/.*ZSH_THEME=.*/ZSH_THEME="candy"/' ~/.zshrc
+RUN su $USERNAME -c 'sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" --unattended'
+RUN sed -i 's/.*ZSH_THEME=.*/ZSH_THEME="candy"/' $(getent passwd $USERNAME | cut -d: -f6)/.zshrc
+#GEM5 deps
+RUN apt-get install -y make build-essential git m4 scons zlib1g zlib1g-dev \
+    libprotobuf-dev protobuf-compiler libprotoc-dev libgoogle-perftools-dev \
+    python3.9-dev python-is-python3 libboost-all-dev pkg-config gcc-10 g++-10 \
+    python3-tk
+#OPTEE deps
+RUN apt-get install -y swig\
+    android-tools-adb android-tools-fastboot \
+    autoconf automake bc bison \
+    build-essential ccache cpio \
+    cscope curl device-tree-compiler \
+    expect flex ftp-upload gdisk \
+    git iasl libattr1-dev libcap-ng-dev \
+    libfdt-dev libftdi-dev libglib2.0-dev \
+    libgmp3-dev libhidapi-dev libmpc-dev \
+    libncurses5-dev libpixman-1-dev libslirp-dev libssl-dev libtool \
+    make mtools netcat ninja-build \
+    python-is-python3 \
+    python3-crypto python3-cryptography python3-pip python3-pyelftools python3-serial \
+    rsync unzip uuid-dev wget xdg-utils xsltproc \
+    xterm xz-utils zlib1g-dev
+RUN update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.9 1
+RUN update-alternatives  --set python3 /usr/bin/python3.9
+CMD ["/bin/bash"]
+
+
+# ... save this file as Dockerfile then in same dir issue following
+#
+# docker build --tag stens_ubuntu .   # creates image stens_ubuntu
+#
+# docker run -d  stens_ubuntu  sleep infinity # launches container 
+#
+# docker ps     #   show running containers
+#
+# 
+# ... find CONTAINER ID from above and put into something like this
+#
+# docker exec -ti $( docker ps | grep stens_ubuntu | cut -d' ' -f1 ) bash   #  login to running container
+# docker exec -ti 3cea1993ed28 bash   #  login to running container using sample containerId  

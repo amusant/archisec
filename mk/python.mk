@@ -5,7 +5,7 @@ PYTHON_CONFIGURE_CMD=--prefix=$(PREFIX) --enable-optimizations
 PYTHON_39_VERSION=3.9.16
 PYTHON_36_VERSION=3.6.15
 PIP36_PACKAGE=ipython telnetlib3
-PIP39_PACKAGE=ipython pyelftools pycryptodome pre-commit pydot cryptography matplotlib numpy 
+PIP39_PACKAGE=ipython pyelftools pycryptodome pre-commit pydot cryptography matplotlib numpy termcolor
 
 
 $(SRC)/Python-%:deps
