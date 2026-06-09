@@ -5,7 +5,7 @@ The Archisec platform is composed of 2 parts:
 
 Clone this repository recursively to import all the element of archisec.
 
-    git clone git@gitlab.enst.fr:archisec/building-archisec.git --recursive
+    git clone git@github.com:amusant/archisec.git  --recursive
 
 
 # Building archisec platform
